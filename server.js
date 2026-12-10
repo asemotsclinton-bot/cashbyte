@@ -79,9 +79,15 @@ app.get("/oauth/login", (req, res) => {
   url.searchParams.set("code_challenge", challenge);
   url.searchParams.set("code_challenge_method", "S256");
 
+ req.session.save((err) => {
+  if (err) {
+    console.error("Session save failed:", err.message);
+    return res.status(500).send("Could not start Roblox sign-in.");
+  }
+
   res.redirect(url.toString());
 });
-
+  
 // Roblox sends the user back here.
 app.get("/oauth/callback", async (req, res) => {
   try {
