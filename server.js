@@ -24,7 +24,7 @@ app.use((req, res, next) => {
   next();
 })
 app.set("trust proxy", 1);
-appuse(
+app.use(
   session({
     secret: process.env.SESSION_SECRET,
     resave: false,
