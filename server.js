@@ -92,6 +92,11 @@ app.get("/oauth/login", (req, res) => {
 // Roblox sends the user back here.
 app.get("/oauth/callback", async (req, res) => {
   try {
+    console.log("Roblox callback reached.");
+console.log("Has code:", Boolean(req.query.code));
+console.log("Has state:", Boolean(req.query.state));
+console.log("Has session:", Boolean(req.session.oauthState));
+    
     if (req.query.error) {
       return res.status(400).send("Roblox sign-in was cancelled or denied.");
     }
