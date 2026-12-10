@@ -85,7 +85,8 @@ app.get("/oauth/login", (req, res) => {
     return res.status(500).send("Could not start Roblox sign-in.");
   }
 
-  res.redirect(url.toString());
+ res.redirect(url.toString());
+});
 });
   
 // Roblox sends the user back here.
