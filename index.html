@@ -366,8 +366,8 @@ function showPage(name){
 }
 document.querySelectorAll('.nav').forEach(n=>n.addEventListener('click',()=>showPage(n.dataset.page)));
 
-function connectInfo(){
- alert('Roblox account linking is not active yet. We need to configure the official Roblox OAuth application and secure backend first.');
+fufunction connectInfo(){
+ window.location.href = "https://cashbyte.onrender.com/oauth/login";
 }
 function calc(){
  const r=Number(document.getElementById('robux').value);
