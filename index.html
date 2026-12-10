@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CASHBYTE — Roblox Creator Hub</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root{
+ --bg:#09080e;--panel:#12101a;--panel2:#191525;
+ --line:#292238;--purple:#a76cff;--muted:#8e879e;
+ --white:#f8f5ff;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif}
+button{font:inherit;cursor:pointer}
+.app{display:flex;min-height:100vh}
+.sidebar{
+ width:245px;position:fixed;inset:0 auto 0 0;
+ background:#0d0b13;border-right:1px solid var(--line);
+ padding:25px 16px;display:flex;flex-direction:column;z-index:5;
+}
+.brand{font-size:26px;font-weight:900;letter-spacing:-1.5px;padding:5px 10px 4px}
+.brand span{color:var(--purple)}
+.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:3px;margin-top:6px}
+.section-label{font-size:9px;letter-spacing:2px;color:#70697e;padding:27px 12px 10px}
+.nav{
+ width:100%;border:0;background:none;color:#a9a2b5;
+ display:flex;align-items:center;gap:13px;padding:13px;
+ border-radius:10px;text-align:left;font-size:12px;margin:2px 0;
+}
+.nav:hover,.nav.active{background:#251936;color:white}
+.nav.active{box-shadow:inset 3px 0 #b17aff}
+.nav-icon{width:20px;text-align:center;font-size:17px}
+.sidebar-bottom{margin-top:auto}
+.account{
+ border-top:1px solid var(--line);padding:18px 7px 0;
+ display:flex;align-items:center;gap:10px
+}
+.avatar-small{
+ width:36px;height:36px;border-radius:11px;
+ background:linear-gradient(135deg,#6334a4,#bd83ff);
+ display:grid;place-items:center;font-weight:800
+}
+.account strong{font-size:11px}
+.account small{display:block;color:var(--muted);font-size:9px;margin-top:4px}
+main{margin-left:245px;flex:1;min-width:0}
+.topbar{
+ height:72px;border-bottom:1px solid var(--line);
+ display:flex;justify-content:space-between;align-items:center;
+ padding:0 35px
+}
+.crumb{font-size:11px;color:var(--muted)}
+.crumb strong{color:white}
+.top-status{font-size:10px;color:#b99bda}
+.content{max-width:1250px;margin:auto;padding:35px}
+.page{display:none}
+.page.active{display:block}
+.eyebrow{font-size:10px;letter-spacing:2px;color:#b58aff;font-weight:700}
+h1{font-size:32px;letter-spacing:-1.5px;margin:12px 0}
+.subtitle{font-size:12px;color:var(--muted);line-height:1.7}
+.card{
+ background:var(--panel);border:1px solid var(--line);
+ border-radius:15px;padding:21px;min-width:0
+}
+.profile-hero{
+ display:flex;align-items:center;gap:23px;
+ background:radial-gradient(ellipse at 85% 20%,#392054,#171020 65%);
+ border:1px solid #49315d;border-radius:18px;
+ padding:27px;margin:25px 0
+}
+.avatar-large{
+ width:100px;height:100px;flex-shrink:0;border-radius:23px;
+ background:linear-gradient(135deg,#57328d,#b47af4);
+ display:grid;place-items:center;font-size:35px;
+ border:3px solid #c9a2ff55
+}
+.profile-details{flex:1}
+.profile-details h2{margin:0 0 8px;font-size:21px}
+.username{color:#c39bff;font-size:12px}
+.profile-description{color:#b1a8be;font-size:11px;margin-top:12px}
+.primary,.secondary{
+ border:0;border-radius:9px;padding:12px 17px;
+ font-size:11px;font-weight:700
+}
+.primary{background:linear-gradient(100deg,#8445d3,#b078f3);color:white}
+.primary:hover{filter:brightness(1.15)}
+.secondary{background:#241a31;color:#d3b5fa;border:1px solid #49345f}
+.stats{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:13px;margin:18px 0
+}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:19px}
+.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:10px}
+.stat-icon{color:#c49aff;font-size:17px}
+.stat-value{font-size:24px;font-weight:800;margin:18px 0 5px}
+.stat-note{font-size:9px;color:var(--muted)}
+.heading{
+ display:flex;align-items:center;justify-content:space-between;
+ margin:29px 0 15px
+}
+.heading h2{font-size:15px;margin:0}
+.heading span{font-size:9px;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.game{
+ overflow:hidden;background:#15111e;border:1px solid var(--line);
+ border-radius:13px
+}
+.game-image{
+ height:120px;display:grid;place-items:center;
+ background:linear-gradient(135deg,#39205a,#151020);
+ font-size:32px;color:#c69aff
+}
+.game-info{padding:14px}
+.game-info strong{font-size:11px}
+.game-info p{font-size:9px;color:var(--muted);line-height:1.6}
+.tool-icon{
+ width:37px;height:37px;border-radius:10px;
+ background:#281a3a;color:#c39aff;
+ display:grid;place-items:center;font-size:18px;margin-bottom:16px
+}
+.tool-card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:19px}
+.tool-card strong{font-size:12px}
+.tool-card p{font-size:10px;color:var(--muted);line-height:1.6}
+input{
+ width:100%;padding:13px;background:#0c0a12;
+ color:white;border:1px solid #393047;border-radius:9px;
+ outline:none;font-size:13px
+}
+input:focus{border-color:var(--purple)}
+label{display:block;color:#b9b0c5;font-size:10px;margin:20px 0 9px}
+.result{
+ margin-top:20px;padding:20px;border-radius:12px;
+ background:linear-gradient(120deg,#321b4c,#1c1428);
+ border:1px solid #56366d
+}
+.result small{font-size:9px;color:#c7a5e9;letter-spacing:1px}
+.result h2{font-size:33px;color:#d2b0ff;margin:10px 0}
+.result p{font-size:9px;color:#b9a6cc}
+.progress{height:7px;background:#30263a;border-radius:20px;overflow:hidden;margin:18px 0}
+.progress div{height:100%;background:linear-gradient(90deg,#8849d8,#c28bff);width:0}
+.row-between{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.muted{font-size:10px;color:var(--muted)}
+.badge{
+ display:inline-block;background:#281b39;color:#caa5fa;
+ border:1px solid #51376b;border-radius:20px;
+ padding:7px 10px;font-size:9px;margin:4px 3px 4px 0
+}
+.notice{
+ border:1px solid #49345c;background:#1b1425;
+ padding:16px;border-radius:11px;color:#c9b6db;
+ font-size:11px;line-height:1.7;margin-top:17px
+}
+.empty{
+ border:1px dashed #44344f;border-radius:12px;padding:35px;
+ text-align:center;color:var(--muted);font-size:11px;line-height:1.8
+}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:20px 0;color:#706a7c;font-size:9px}
+@media(max-width:900px){
+ .sidebar{width:190px}main{margin-left:190px}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .grid3{grid-template-columns:repeat(2,1fr)}
+ .content{padding:25px}
+}
+@media(max-width:600px){
+ .sidebar{width:62px;padding:18px 7px}
+ .brand{font-size:0;padding:10px 9px 25px}
+ .brand:first-letter{font-size:23px}
+ .brand span,.brand small,.nav-label,.section-label,.account-info{display:none}
+ .nav{justify-content:center;padding:13px 4px}
+ .account{justify-content:center;padding:16px 0}
+ main{margin-left:62px}
+ .topbar{padding:0 14px}
+ .content{padding:18px 12px}
+ h1{font-size:26px}
+ .profile-hero{padding:17px;gap:13px;flex-wrap:wrap}
+ .avatar-large{width:70px;height:70px}
+ .stats{grid-template-columns:1fr 1fr;gap:8px}
+ .stat{padding:13px}
+ .stat-value{font-size:19px}
+ .grid2,.grid3{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand">CASH<span>BYTE</span><small>ROBLOX CREATOR HUB</small></div>
+
+ <div class="section-label">MAIN MENU</div>
+ <button class="nav active" data-page="overview"><span class="nav-icon">◫</span><span class="nav-label">Overview</span></button>
+ <button class="nav" data-page="profile"><span class="nav-icon">◉</span><span class="nav-label">My Roblox profile</span></button>
+ <button class="nav" data-page="games"><span class="nav-icon">▣</span><span class="nav-label">My experiences</span></button>
+ <button class="nav" data-page="statistics"><span class="nav-icon">▥</span><span class="nav-label">Statistics</span></button>
+
+ <div class="section-label">CREATOR CENTER</div>
+ <button class="nav" data-page="earnings"><span class="nav-icon">◇</span><span class="nav-label">Earnings</span></button>
+ <button class="nav" data-page="achievements"><span class="nav-icon">✧</span><span class="nav-label">Achievements</span></button>
+
+ <div class="section-label">ACCOUNT</div>
+ <button class="nav" data-page="settings"><span class="nav-icon">⚙</span><span class="nav-label">Settings</span></button>
+
+ <div class="sidebar-bottom">
+  <div class="account">
+   <div class="avatar-small">C</div>
+   <div class="account-info"><strong>Guest workspace</strong><small>Not connected</small></div>
+  </div>
+ </div>
+</aside>
+
+<main>
+ <div class="topbar">
+  <div class="crumb">CASHBYTE / <strong id="crumb">Overview</strong></div>
+  <div class="top-status">● CREATOR HUB</div>
+ </div>
+
+ <div class="content">
+
+ <!-- OVERVIEW -->
+ <section class="page active" id="overview">
+  <div class="eyebrow">YOUR CREATOR WORKSPACE</div>
+  <h1>Everything starts here.</h1>
+  <p class="subtitle">Your Roblox identity, experiences and creator tools in one place.</p>
+
+  <div class="profile-hero">
+   <div class="avatar-large" id="heroAvatar">R</div>
+   <div class="profile-details">
+    <h2 id="heroName">Your Roblox profile</h2>
+    <div class="username" id="heroUsername">Connect your account to get started</div>
+    <div class="profile-description">Your personal creator dashboard awaits.</div>
+   </div>
+   <button class="primary" onclick="showPage('profile')">Connect Roblox ↗</button>
+  </div>
+
+  <div class="stats">
+   <div class="stat"><div class="stat-top">ACCOUNT STATUS <span class="stat-icon">◉</span></div><div class="stat-value" style="font-size:19px">Guest</div><div class="stat-note">Connect your Roblox account</div></div>
+   <div class="stat"><div class="stat-top">EXPERIENCES <span class="stat-icon">▣</span></div><div class="stat-value">—</div><div class="stat-note">Waiting for connection</div></div>
+   <div class="stat"><div class="stat-top">ESTIMATED VALUE <span class="stat-icon">€</span></div><div class="stat-value" id="overviewValue">€0.00</div><div class="stat-note">Optional conversion estimate</div></div>
+   <div class="stat"><div class="stat-top">SAVINGS GOAL <span class="stat-icon">◎</span></div><div class="stat-value">€500</div><div class="stat-note">Your personal target</div></div>
+  </div>
+
+  <div class="heading"><h2>Creator tools</h2><span>QUICK ACCESS</span></div>
+  <div class="grid3">
+   <div class="tool-card"><div class="tool-icon">◈</div><strong>Robux calculator</strong><p>Estimate a possible Robux conversion value.</p><button class="secondary" onclick="showPage('earnings')">Open tool ↗</button></div>
+   <div class="tool-card"><div class="tool-icon">▣</div><strong>Experience library</strong><p>Explore your Roblox creations.</p><button class="secondary" onclick="showPage('games')">View games ↗</button></div>
+   <div class="tool-card"><div class="tool-icon">✧</div><strong>Achievements</strong><p>See creator milestones and badges.</p><button class="secondary" onclick="showPage('achievements')">Explore ↗</button></div>
+  </div>
+ </section>
+
+ <!-- PROFILE -->
+ <section class="page" id="profile">
+  <div class="eyebrow">ROBLOX IDENTITY</div>
+  <h1>Your Roblox profile.</h1>
+  <p class="subtitle">Connect your Roblox identity to personalise your workspace.</p>
+  <div class="card" style="margin-top:25px">
+   <div class="row-between">
+    <strong style="font-size:13px">Account connection</strong>
+    <span class="badge">NOT CONNECTED</span>
+   </div>
+   <div class="empty" style="margin-top:20px">
+    <div style="font-size:35px;margin-bottom:10px">◉</div>
+    <strong style="color:white">Your Roblox avatar belongs here.</strong>
+    <p>Connect using official Roblox authorization to display your profile, avatar and username.</p>
+    <button class="primary" onclick="connectInfo()">Connect Roblox account ↗</button>
+   </div>
+   <div class="notice">Security: CASHBYTE will never ask for your Roblox password or session cookie. Account linking will use official Roblox OAuth authorization after secure backend setup.</div>
+  </div>
+  <div class="heading"><h2>Profile information</h2></div>
+  <div class="grid2">
+   <div class="card"><div class="muted">USERNAME</div><p>Available after connection</p></div>
+   <div class="card"><div class="muted">DISPLAY NAME</div><p>Available after connection</p></div>
+   <div class="card"><div class="muted">ROBLOX USER ID</div><p>Available after connection</p></div>
+   <div class="card"><div class="muted">ACCOUNT CREATED</div><p>Available where supported</p></div>
+  </div>
+ </section>
+
+ <!-- GAMES -->
+ <section class="page" id="games">
+  <div class="eyebrow">YOUR CREATIONS</div>
+  <h1>My experiences.</h1>
+  <p class="subtitle">A home for your Roblox games and creations.</p>
+  <div class="heading"><h2>Experience library</h2><span>ACCOUNT DATA REQUIRED</span></div>
+  <div class="empty">▣<br><br><strong style="color:white">Your games will appear here.</strong><br>Connect your Roblox account and retrieve the experiences available through supported Roblox APIs.</div>
+ </section>
+
+ <!-- STATISTICS -->
+ <section class="page" id="statistics">
+  <div class="eyebrow">PERFORMANCE CENTER</div>
+  <h1>Creator statistics.</h1>
+  <p class="subtitle">Understand how your experiences perform.</p>
+  <div class="stats">
+   <div class="stat"><div class="stat-top">VISITS</div><div class="stat-value">—</div><div class="stat-note">Awaiting data</div></div>
+   <div class="stat"><div class="stat-top">ACTIVE USERS</div><div class="stat-value">—</div><div class="stat-note">Awaiting data</div></div>
+   <div class="stat"><div class="stat-top">FAVOURITES</div><div class="stat-value">—</div><div class="stat-note">Awaiting data</div></div>
+   <div class="stat"><div class="stat-top">ENGAGEMENT</div><div class="stat-value">—</div><div class="stat-note">Awaiting data</div></div>
+  </div>
+  <div class="notice">Detailed creator analytics require supported Roblox APIs, access permissions and an eligible experience. We won't invent statistics.</div>
+ </section>
+
+ <!-- EARNINGS -->
+ <section class="page" id="earnings">
+  <div class="eyebrow">MONEY CENTER</div>
+  <h1>Your earnings workspace.</h1>
+  <p class="subtitle">Calculate illustrative values and plan your financial goals.</p>
+  <div class="grid2" style="margin-top:25px">
+   <div class="card">
+    <strong style="font-size:13px">Robux conversion estimator</strong>
+    <label>ROBUX AMOUNT</label>
+    <input id="robux" type="number" min="0" value="10000">
+    <label>EUR PER ROBUX (EXAMPLE)</label>
+    <input id="rate" type="number" min="0" step="0.000001" value="0.0038">
+    <div class="result"><small>ESTIMATED VALUE</small><h2 id="result">€38.00</h2><p>Not an official Roblox payout quote.</p></div>
+   </div>
+   <div class="card">
+    <strong style="font-size:13px">Savings goal tracker</strong>
+    <label>YOUR TARGET (€)</label>
+    <input id="target" type="number" min="1" value="500">
+    <label>AMOUNT SAVED (€)</label>
+    <input id="saved" type="number" min="0" value="0">
+    <button class="primary" style="width:100%;margin-top:18px" onclick="goal()">Update progress</button>
+    <div class="result"><small>GOAL PROGRESS</small><h2 id="percent">0%</h2><div class="progress"><div id="bar"></div></div><p id="remaining">€500 remaining</p></div>
+   </div>
+  </div>
+ </section>
+
+ <!-- ACHIEVEMENTS -->
+ <section class="page" id="achievements">
+  <div class="eyebrow">MILESTONE COLLECTION</div>
+  <h1>Achievements.</h1>
+  <p class="subtitle">A future home for your creator milestones.</p>
+  <div class="grid3" style="margin-top:25px">
+   <div class="tool-card"><div class="tool-icon">✧</div><strong>First connection</strong><p>Connect your Roblox account.</p><span class="badge">LOCKED</span></div>
+   <div class="tool-card"><div class="tool-icon">▣</div><strong>First experience</strong><p>Discover your first creation.</p><span class="badge">LOCKED</span></div>
+   <div class="tool-card"><div class="tool-icon">◈</div><strong>Creator milestone</strong><p>Reach a creator milestone.</p><span class="badge">LOCKED</span></div>
+  </div>
+ </section>
+
+ <!-- SETTINGS -->
+ <section class="page" id="settings">
+  <div class="eyebrow">PREFERENCES</div>
+  <h1>Settings.</h1>
+  <p class="subtitle">Manage your CASHBYTE workspace.</p>
+  <div class="card" style="margin-top:25px">
+   <strong style="font-size:13px">Workspace settings</strong>
+   <div class="heading"><span>Platform</span><strong style="font-size:11px">CASHBYTE Creator Hub</strong></div>
+   <div class="heading"><span>Theme</span><strong style="font-size:11px">Dark / Purple</strong></div>
+   <div class="heading"><span>Roblox connection</span><strong style="font-size:11px">Not configured</strong></div>
+   <div class="notice">Account linking, secure sessions and persistent user settings will be configured in the backend stage.</div>
+  </div>
+ </section>
+
+ <footer>CASHBYTE © 2026 · Independent Roblox creator platform · Not affiliated with Roblox Corporation.</footer>
+ </div>
+</main>
+</div>
+
+<script>
+function showPage(name){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(name).classList.add('active');
+ document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.page===name));
+ const labels={overview:'Overview',profile:'My Roblox profile',games:'My experiences',statistics:'Statistics',earnings:'Earnings',achievements:'Achievements',settings:'Settings'};
+ document.getElementById('crumb').textContent=labels[name];
+}
+document.querySelectorAll('.nav').forEach(n=>n.addEventListener('click',()=>showPage(n.dataset.page)));
+
+function connectInfo(){
+ alert('Roblox account linking is not active yet. We need to configure the official Roblox OAuth application and secure backend first.');
+}
+function calc(){
+ const r=Number(document.getElementById('robux').value);
+ const rate=Number(document.getElementById('rate').value);
+ const out=document.getElementById('result');
+ if(!Number.isFinite(r)||!Number.isFinite(rate)||r<0||rate<0){out.textContent='Invalid input';return}
+ out.textContent=(r*rate).toLocaleString('en-IE',{style:'currency',currency:'EUR'});
+ document.getElementById('overviewValue').textContent=out.textContent;
+}
+function goal(){
+ const t=Number(document.getElementById('target').value);
+ const s=Number(document.getElementById('saved').value);
+ if(!Number.isFinite(t)||!Number.isFinite(s)||t<=0||s<0){alert('Enter valid amounts.');return}
+ const p=Math.min(100,s/t*100);
+ document.getElementById('percent').textContent=p.toFixed(1)+'%';
+ document.getElementById('bar').style.width=p+'%';
+ document.getElementById('remaining').textContent=(Math.max(0,t-s)).toLocaleString('en-IE',{style:'currency',currency:'EUR'})+' remaining';
+}
+['robux','rate'].forEach(id=>document.getElementById(id).addEventListener('input',calc));
+calc();goal();
+</script>
+</body>
+</html>
