@@ -145,7 +145,7 @@ app.get("/oauth/callback", async (req, res) => {
       return res.status(400).send("Could not retrieve your Roblox profile.");
     }
 
-   req.session.robloxUser = {
+    req.session.robloxUser = {
       id: profile.sub,
       username: profile.preferred_username,
       displayName: profile.name,
@@ -157,17 +157,20 @@ app.get("/oauth/callback", async (req, res) => {
     delete req.session.oauthState;
     delete req.session.codeVerifier;
 
-  // Save the Roblox profile before redirecting.
-req.session.save((err) => {
-  if (err) {
-    console.error("Profile session save failed:", err.message);
-    return res.status(500).send("Could not save your Roblox connection.");
+    req.session.save((err) => {
+      if (err) {
+        console.error("Profile session save failed:", err.message);
+        return res.status(500).send("Could not save your Roblox connection.");
+      }
+
+      res.redirect("https://asemotsclinton-bot.github.io/cashbyte/");
+    });
+
+  } catch (error) {
+    console.error("OAuth callback error:", error.message);
+    res.status(500).send("Something went wrong during Roblox sign-in.");
   }
-
-  res.redirect("https://asemotsclinton-bot.github.io/cashbyte/");
 });
-
-// Check whether a Roblox account is connected.
 app.get("/api/roblox/status", (req, res) => {
   res.json({
     configured: required.every(key => Boolean(process.env[key])),
