@@ -1,4 +1,3 @@
-
 const express = require("express");
 const session = require("express-session");
 const crypto = require("crypto");
@@ -23,9 +22,9 @@ app.use((req, res, next) => {
 
   if (req.method === "OPTIONS") return res.sendStatus(204);
   next();
-});
-
-app.use(
+})
+app.set("trust proxy", 1);
+appuse(
   session({
     secret: process.env.SESSION_SECRET,
     resave: false,
